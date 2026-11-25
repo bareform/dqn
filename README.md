@@ -1,6 +1,6 @@
 # Deep Q-Learning Networks
 
-Deep Q-Learning Network (DQNs) is a method to learn optimal action-selection policies directly from high-dimensional sensory inputs.
+DQN (Deep Q-Learning Networks) is a method to learn optimal action-selection policies directly from high-dimensional sensory inputs.
 
 ## Installation
 
