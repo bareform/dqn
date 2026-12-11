@@ -17,7 +17,7 @@ def parse_args():
         "--config",
         type=str,
         default=None,
-        help="Training configuration file.",
+        help="Pretrained training configuration.",
     )
     parser.add_argument(
         "--environment",
@@ -47,13 +47,25 @@ def parse_args():
         "--n_steps",
         type=int,
         default=100000,
-        help="Total environment steps to train for (default: 100000).",
+        help="Number of iterations to train for (default: 100000).",
     )
     parser.add_argument(
         "--learning_rate",
         type=float,
         default=2.5e-4,
-        help="Optimizer learning rate (default: 0.00025).",
+        help="Learning rate (default: 0.00025).",
+    )
+    parser.add_argument(
+        "--adam_beta1",
+        type=float,
+        default=0.9,
+        help="Adam beta1 (default: 0.9).",
+    )
+    parser.add_argument(
+        "--adam_beta2",
+        type=float,
+        default=0.999,
+        help="Adam beta2 (default: 0.999).",
     )
     parser.add_argument(
         "--buffer_size",
@@ -225,7 +237,11 @@ def main():
         W=args.W,
     )
     model = model.to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=args.learning_rate)
+    optimizer = torch.optim.Adam(
+        model.parameters(),
+        lr=args.learning_rate,
+        betas=(args.adam_beta1, args.adam_beta2),
+    )
     target_model = DQN(
         state_dim=state_dim,
         action_dim=action_dim,

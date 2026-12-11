@@ -9,6 +9,8 @@ W = 128
 [training]
 n_steps = 300000
 learning_rate = 0.0005
+adam_beta1 = 0.9
+adam_beta2 = 0.999
 buffer_size = 50000
 gamma = 0.99
 batch_size = 64
