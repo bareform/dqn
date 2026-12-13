@@ -20,16 +20,11 @@ cd dqn
   ## Dependencies
   - Python 3.10
   - gymnasium
+  - gymnasium[box2d]
   - pygame
   - numpy
   - torch
 
-`LunarLander-v3` additionally requires Gymnasium's Box2D dependencies:
-
-```console
-pip install "gymnasium[box2d]"
-```
-    
 </details>
 
 ## Quick Start
