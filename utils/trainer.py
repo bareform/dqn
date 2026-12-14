@@ -34,14 +34,14 @@ def parse_args():
             "lunarlander-v3",
         ],
         default="frozenlake-v1",
-        help="Environment to train on (default: frozenlake-v1).",
+        help="Environment to train on. Must be one of: `frozenlake-v1`, `cartpole-v1`, `acrobot-v1`, `taxi-v4`, `mountaincar-v0`, `cliffwalking-v1`, `pendulum-v1`, `blackjack-v1`, `lunarlander-v3`.",
     )
     parser.add_argument(
         "--map_name",
         type=str,
         choices=["4x4"],
         default="4x4",
-        help="Environment map to train on (default: 4x4).",
+        help="Environment map to train on. Must be one of: `4x4`.",
     )
     parser.add_argument(
         "--n_steps",
