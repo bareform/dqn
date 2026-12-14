@@ -39,9 +39,9 @@ def parse_args():
     parser.add_argument(
         "--map_name",
         type=str,
-        choices=["4x4"],
+        choices=["4x4", "8x8"],
         default="4x4",
-        help="Environment map to train on. Must be one of: `4x4` (default: 4x4).",
+        help="Environment map to train on. Must be one of: `4x4`, `8x8` (default: 4x4).",
     )
     parser.add_argument(
         "--n_steps",
